@@ -63,7 +63,8 @@ This repository is the source of truth. The mirror is refreshed by the `Publish 
 │   ├── PP-LCNet_x0_25_textline_ori.onnx
 │   ├── PP-LCNet_x1_0_doc_ori.onnx
 │   ├── PP-LCNet_x1_0_textline_ori.onnx
-│   └── UVDoc.onnx
+│   ├── UVDoc.onnx
+│   └── UVDoc_grid.onnx
 ├── detection
 │   ├── PP-OCRv4_mobile_det_infer.onnx
 │   ├── PP-OCRv4_server_det_infer.onnx
@@ -202,6 +203,21 @@ The document image orientation classification module is aim to distinguish the o
 Perform geometric transformations on images in order to correct issues such as document distortion, tilt, perspective deformation, etc., enabling more accurate recognition by subsequent text recognition modules.
 
 - UVDoc
+- UVDoc_grid
+
+`UVDoc_grid.onnx` is `UVDoc.onnx` cut so that it returns the deformation grid instead of a corrected image. The weights are the same. The cut removes the input resize, the grid resize, and the `GridSample` node. `ppu-paddle-ocr` loads this file for its document unwarping stage (`unwarping: { enabled: true }`), because the grid lets it map text boxes back to the photo and check a correction before it applies it.
+
+| File              | Input                                              | Output                                             |
+| :---------------- | :------------------------------------------------- | :------------------------------------------------- |
+| `UVDoc.onnx`      | `image` float32 `[N, 3, H, W]`, any size           | corrected image float32 `[N, 3, H, W]`             |
+| `UVDoc_grid.onnx` | `image` float32 `[1, 3, 712, 488]` (4.2 MB tensor) | `grid` float32 `[1, 2, 45, 31]`, x then y, -1 to 1 |
+
+Both files take pixel values divided by 255 with the channels in B, G, R order. For `UVDoc_grid.onnx` the caller resizes the photo to 488 x 712 itself (bilinear, corners aligned), which the removed resize node did before.
+
+- Size: 31,587,333 bytes
+- SHA-256: `5f7c399b3ecd8c9ba965cfa0a8ec5f5dd6e3ca6deef7b61a47b1b10dea54f168`
+- Built with [`examples/export-unwarping-grid-onnx.py`](https://github.com/PT-Perkasa-Pilar-Utama/ppu-paddle-ocr/blob/main/examples/export-unwarping-grid-onnx.py) from `UVDoc.onnx`
+- License: Apache-2.0, as for UVDoc. This file is a modified copy; the list above states the modification.
 
 ## Text Line Orientation Classification
 
