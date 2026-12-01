@@ -167,6 +167,8 @@ This repository is the source of truth. The mirror is refreshed by the `Publish 
     ├── PP-LCNet_x1_0_table_cls.onnx
     ├── RT-DETR-L_wired_table_cell_det.onnx
     ├── RT-DETR-L_wireless_table_cell_det.onnx
+    ├── RT-DETR-L_wireless_table_cell_det_official.onnx
+    ├── SLANeXt_wired.onnx
     ├── SLANet_plus.onnx
     └── SLANet_plus_official.onnx
 ```
@@ -246,6 +248,15 @@ The text line orientation classification module primarily distinguishes the orie
 - Source: [PaddlePaddle/SLANet_plus_onnx](https://huggingface.co/PaddlePaddle/SLANet_plus_onnx) at commit `7dbe640e127602bf506815e822c09758de73c482`
 - License: Apache-2.0
 
+- SLANeXt_wired
+
+`SLANeXt_wired.onnx` is PaddlePaddle's own export, unchanged. `ppu-paddle-ocr` loads it only when its accurate table option is on, and uses the rows and columns it finds. Its cell boxes are not accurate, so they come from `RT-DETR-L_wireless_table_cell_det_official.onnx`.
+
+- Size: 367.74 MB
+- SHA-256: `0a6e063b56e35a434eb6669eb2342113c6bd76a6ce5acaa0331f370c9e00732f`
+- Source: [PaddlePaddle/SLANeXt_wired_onnx](https://huggingface.co/PaddlePaddle/SLANeXt_wired_onnx) at commit `04356de883011f433f83e5098793f3a501a9af6e`
+- License: Apache-2.0
+
 ## Table Classification
 
 - PP-LCNet_x1_0_table_cls
@@ -254,6 +265,14 @@ The text line orientation classification module primarily distinguishes the orie
 
 - RT-DETR-L_wired_table_cell_det
 - RT-DETR-L_wireless_table_cell_det
+- RT-DETR-L_wireless_table_cell_det_official
+
+`RT-DETR-L_wireless_table_cell_det_official.onnx` is PaddlePaddle's own export, unchanged. `ppu-paddle-ocr` loads it only when its accurate table option is on. It is another export than `RT-DETR-L_wireless_table_cell_det.onnx`, which was not tested with that option.
+
+- Size: 129.35 MB
+- SHA-256: `47515940ec5c37156e09aa9acb20c4e7e22456cad6ce49473661f1762fb46a78`
+- Source: [PaddlePaddle/RT-DETR-L_wireless_table_cell_det_onnx](https://huggingface.co/PaddlePaddle/RT-DETR-L_wireless_table_cell_det_onnx) at commit `94c021be206064f0136ef1383fbd4b68b168fa61`
+- License: Apache-2.0
 
 # Formula models
 
