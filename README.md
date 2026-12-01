@@ -5,9 +5,9 @@ This repository contains models necessarily use by [ppu-paddle-ocr](https://gith
 >[!IMPORTANT]
 > We've just added Paddle OCR's PP-OCRv6 model family
 
-It consists of layout models, text detection models, and text recognition models.
+It consists of layout, correction, table, formula, text detection, and text recognition models.
 
-The models are onnx sourced from https://www.paddleocr.ai/main/en/index.html.
+The models are onnx sourced from https://www.paddleocr.ai/main/en/index.html, except the [formula model](#formula-models), which has its own license.
 
 `.ort` files are the same models pre-serialised in ONNX Runtime's native FlatBuffers format. They load 3-5x faster than the equivalent `.onnx` (session creation drops from ~24 ms to ~7 ms on M1) while producing byte-identical output. Load them with `session: { graphOptimizationLevel: "disabled" }` so ORT doesn't re-optimise the already-optimised graph.
 
@@ -78,6 +78,11 @@ This repository is the source of truth. The mirror is refreshed by the `Publish 
 │       ├── PP-OCRv6_medium_det.ort
 │       ├── PP-OCRv6_small_det.ort
 │       └── PP-OCRv6_tiny_det.ort
+├── formula
+│   ├── LICENSE-pix2text-mfr
+│   ├── pix2text-mfr_decoder.onnx
+│   ├── pix2text-mfr_encoder.onnx
+│   └── pix2text-mfr_tokenizer.json
 ├── layout
 │   ├── PP-DocLayoutV2.onnx
 │   ├── PP-DocLayoutV2_labels.txt
@@ -162,7 +167,8 @@ This repository is the source of truth. The mirror is refreshed by the `Publish 
     ├── PP-LCNet_x1_0_table_cls.onnx
     ├── RT-DETR-L_wired_table_cell_det.onnx
     ├── RT-DETR-L_wireless_table_cell_det.onnx
-    └── SLANet_plus.onnx
+    ├── SLANet_plus.onnx
+    └── SLANet_plus_official.onnx
 ```
 
 # OCR Models and Their Supported Languages
@@ -231,6 +237,14 @@ The text line orientation classification module primarily distinguishes the orie
 ## Table Structure Recognition
 
 - SLANet_plus
+- SLANet_plus_official
+
+`SLANet_plus_official.onnx` is PaddlePaddle's own export, unchanged. `ppu-paddle-ocr` loads it for its document pipeline, because onnxruntime-web 1.29.0 rejects `SLANet_plus.onnx` with a `ShapeInferenceError`. Both load in onnxruntime-node.
+
+- Size: 7.78 MB
+- SHA-256: `7790c0c13ce064782c9d22ebeb16b4da8216f83d3ba576da962c106ef58386da`
+- Source: [PaddlePaddle/SLANet_plus_onnx](https://huggingface.co/PaddlePaddle/SLANet_plus_onnx) at commit `7dbe640e127602bf506815e822c09758de73c482`
+- License: Apache-2.0
 
 ## Table Classification
 
@@ -240,3 +254,18 @@ The text line orientation classification module primarily distinguishes the orie
 
 - RT-DETR-L_wired_table_cell_det
 - RT-DETR-L_wireless_table_cell_det
+
+# Formula models
+
+Reads an image of a formula as LaTeX. `ppu-paddle-ocr` loads this model for its document pipeline. It is not a PaddleOCR model: PaddlePaddle publishes no ONNX formula model.
+
+- pix2text-mfr
+
+| File                          | SHA-256                                                            |
+| :---------------------------- | :----------------------------------------------------------------- |
+| `pix2text-mfr_encoder.onnx`   | `bd8d5c322792e9ec45793af5569e9748f82a3d728a9e00213dbfc56c1486f37d` |
+| `pix2text-mfr_decoder.onnx`   | `fd0f92d7a012f3dae41e1ac79421aea0ea888b5a66cb3f9a004e424f82f3daed` |
+| `pix2text-mfr_tokenizer.json` | `3e2ab757277d22639bec28c9d7972e352d3d1dba223051fa674002dc5ab64df3` |
+
+- Source: [breezedeus/pix2text-mfr](https://huggingface.co/breezedeus/pix2text-mfr) at commit `bea257edb2653f2ae413b084f2ac0e8299d08df0`. The files are renamed and otherwise unchanged.
+- License: MIT, not this repository's Apache-2.0. See [formula/LICENSE-pix2text-mfr](./formula/LICENSE-pix2text-mfr).
