@@ -153,6 +153,12 @@ This repository is the source of truth. The mirror is refreshed by the `Publish 
 │   │       └── v5
 │   │           ├── ppocrv5_th_dict.txt
 │   │           └── th_PP-OCRv5_mobile_rec_infer.onnx
+│   ├── hebrew
+│   │   ├── LICENSE-paddleocr-hebrew
+│   │   ├── NOTICE-paddleocr-hebrew
+│   │   ├── charset_v2f.txt
+│   │   ├── light-svtrv2small_nrtr_decstep.onnx
+│   │   └── light-svtrv2small_nrtr_encoder.onnx
 │   ├── ort
 │   │   ├── PP-OCRv6_medium_rec.ort
 │   │   ├── PP-OCRv6_small_rec.ort
@@ -188,6 +194,22 @@ This repository is the source of truth. The mirror is refreshed by the `Publish 
 | devanagari_PP-OCRv5_mobile_rec | Hindi, Marathi, Nepali, Bihari, Maithili, Angika, Bhojpuri, Magahi, Santali, Newari, Konkani, Sanskrit, Haryanvi, English                                                                                                                                                                                                                                                                                                                                 |
 | ta_PP-OCRv5_mobile_rec         | Tamil, English                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | te_PP-OCRv5_mobile_rec         | Telugu, English                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+
+# Hebrew recognition model
+
+Reads printed Hebrew lines, with Latin letters and digits, one character at a time (NRTR). `ppu-paddle-ocr` loads it only with `document.scripts: ["hebrew"]`. Its output is in reading order.
+
+- light-svtrv2small
+
+| File | SHA-256 |
+| :--- | :--- |
+| `light-svtrv2small_nrtr_encoder.onnx` | `9bb27c23dae969f70d942eef12f34857def6122d0af2ff3bdd9a6462aded91f8` |
+| `light-svtrv2small_nrtr_decstep.onnx` | `4f43581aa826a006f69f077e856e9ca9ce940be5e399dc87d725dcfb8e98affd` |
+| `charset_v2f.txt` | `1bdb9e6baaf155ba0661c1a0687bd84ad2bb140a912e0a7c8e5c10eb496b4766` |
+
+- Size: 28.2 MB and 27.1 MB
+- Source: [Rivok/paddleocr-hebrew](https://huggingface.co/Rivok/paddleocr-hebrew), folder `light-svtrv2small`, at commit `215f84285ffd7c117b348ba8aad9396e3d67b122`. The files are renamed and otherwise unchanged.
+- License: Apache-2.0. It is fine-tuned from PaddleOCR models. See [LICENSE-paddleocr-hebrew](./recognition/hebrew/LICENSE-paddleocr-hebrew) and [NOTICE-paddleocr-hebrew](./recognition/hebrew/NOTICE-paddleocr-hebrew).
 
 # Layout models
 
