@@ -87,7 +87,9 @@ This repository is the source of truth. The mirror is refreshed by the `Publish 
 │   ├── PP-DocLayoutV2.onnx
 │   ├── PP-DocLayoutV2_labels.txt
 │   ├── PP-DocLayoutV3.onnx
-│   └── PP-DocLayoutV3_labels.txt
+│   ├── PP-DocLayoutV3_labels.txt
+│   ├── PP-DocLayoutV4.onnx
+│   └── PP-DocLayoutV4_labels.txt
 ├── recognition
 │   ├── PP-OCRv3_mobile_rec_infer.onnx
 │   ├── PP-OCRv4_mobile_rec_infer.onnx
@@ -217,6 +219,17 @@ Model use for document layout analysis includes 20 common categories: document t
 
 - PP-DocLayoutV2
 - PP-DocLayoutV3
+- PP-DocLayoutV4
+
+PP-DocLayoutV4 returns four corner points for each region, and its reading order is decoded from two relation matrices instead of a rank column. `ppu-paddle-ocr` decodes it as PaddleX v3.8.0 does.
+
+| File | SHA-256 |
+| :--- | :--- |
+| `PP-DocLayoutV4.onnx` | `88729081d05408c7435a0c8766dc62f03d655767cca220bae00742e7a0cdf49a` |
+
+- Size: 136.9 MB
+- Source: [PaddlePaddle/PP-DocLayoutV4_onnx](https://huggingface.co/PaddlePaddle/PP-DocLayoutV4_onnx) `inference.onnx` at commit `70eac53301e3c064b848e7c9ec89b30a6f8d65ff`, renamed and otherwise unchanged. The labels file is the `label_list` of its `inference.yml`.
+- License: Apache-2.0.
 
 We only converted the layout analysis model, which by default already implemented layout detection. The difference is that layout analysis model doing extra for analyze the reading order. If you want an individual model that just do the layout detection, go check out: https://paddlepaddle.github.io/PaddleX/latest/en/module_usage/tutorials/ocr_modules/layout_detection.html#ii-supported-model-list
 
