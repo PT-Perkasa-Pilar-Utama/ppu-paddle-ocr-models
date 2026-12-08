@@ -80,6 +80,10 @@ This repository is the source of truth. The mirror is refreshed by the `Publish 
 │       └── PP-OCRv6_tiny_det.ort
 ├── formula
 │   ├── LICENSE-pix2text-mfr
+│   ├── LICENSE-pix2text-mfr-int8
+│   ├── pix2text-mfr-int8_decoder.onnx
+│   ├── pix2text-mfr-int8_decoder_with_past.onnx
+│   ├── pix2text-mfr-int8_encoder.onnx
 │   ├── pix2text-mfr_decoder.onnx
 │   ├── pix2text-mfr_encoder.onnx
 │   └── pix2text-mfr_tokenizer.json
@@ -321,3 +325,14 @@ Reads an image of a formula as LaTeX. `ppu-paddle-ocr` loads this model for its 
 
 - Source: [breezedeus/pix2text-mfr](https://huggingface.co/breezedeus/pix2text-mfr) at commit `bea257edb2653f2ae413b084f2ac0e8299d08df0`. The files are renamed and otherwise unchanged.
 - License: MIT, not this repository's Apache-2.0. See [formula/LICENSE-pix2text-mfr](./formula/LICENSE-pix2text-mfr).
+
+- pix2text-mfr int8, with a decoder cache
+
+| File                                       | SHA-256                                                            |
+| :----------------------------------------- | :----------------------------------------------------------------- |
+| `pix2text-mfr-int8_encoder.onnx`           | `7a1a0b2152f4b2fc0ab86ca1de47224724e4198ba237f3d75650175427184d12` |
+| `pix2text-mfr-int8_decoder.onnx`           | `e13b85a47701d8a45754a92109eea0e064d167808f34b64e3ee4a58d672d106d` |
+| `pix2text-mfr-int8_decoder_with_past.onnx` | `8c872acc11d0d8dbb7a07f1da49942456c5cdd5c2fda90fdea2b56c7a35af8e1` |
+
+- Source: [allahurodrigues/pix2text-mfr-int8-kv](https://huggingface.co/allahurodrigues/pix2text-mfr-int8-kv) at commit `5898078734e94d1a83047245e43fe9c8d66ae202`, renamed. It uses the tokenizer above.
+- License: MIT. See [formula/LICENSE-pix2text-mfr-int8](./formula/LICENSE-pix2text-mfr-int8).
