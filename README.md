@@ -63,6 +63,9 @@ This repository is the source of truth. The mirror is refreshed by the `Publish 
 │   ├── PP-LCNet_x0_25_textline_ori.onnx
 │   ├── PP-LCNet_x1_0_doc_ori.onnx
 │   ├── PP-LCNet_x1_0_textline_ori.onnx
+│   ├── ArbDR_cnet.onnx
+│   ├── ArbDR_fnet.onnx
+│   ├── ArbDR_lnet.onnx
 │   ├── UVDoc.onnx
 │   └── UVDoc_grid.onnx
 ├── detection
@@ -263,6 +266,25 @@ Both files take pixel values divided by 255 with the channels in B, G, R order. 
 - SHA-256: `5f7c399b3ecd8c9ba965cfa0a8ec5f5dd6e3ca6deef7b61a47b1b10dea54f168`
 - Built with [`examples/export-unwarping-grid-onnx.py`](https://github.com/PT-Perkasa-Pilar-Utama/ppu-paddle-ocr/blob/main/examples/export-unwarping-grid-onnx.py) from `UVDoc.onnx`
 - License: Apache-2.0, as for UVDoc. This file is a modified copy; the list above states the modification.
+
+- ArbDR
+
+Three stages of one model: L-Net finds the page, C-Net its bend, and F-Net one correction. `ppu-paddle-ocr` loads them with `unwarping: { method: "arbdr" }`.
+
+| File              | Input                                     | Output                                               |
+| :---------------- | :---------------------------------------- | :--------------------------------------------------- |
+| `ArbDR_lnet.onnx` | `image` float32 `[1, 3, 712, 488]`, R G B | `grid2d` float32 `[1, 2, 45, 31]`, x then y, -1 to 1 |
+| `ArbDR_cnet.onnx` | the same                                  | the same                                             |
+| `ArbDR_fnet.onnx` | the same                                  | the same                                             |
+
+| File              | Size (bytes) | SHA-256                                                            |
+| :---------------- | -----------: | :----------------------------------------------------------------- |
+| `ArbDR_lnet.onnx` |   31,601,034 | `9f18453c365465f45572d9506d551d1c5bedc0ff33731e8d0693be59ac647e18` |
+| `ArbDR_cnet.onnx` |   31,600,170 | `1554c78b77d255fa2e1f2906b295f92fc4d98667ea927240ca143730398721ec` |
+| `ArbDR_fnet.onnx` |   31,601,034 | `dfcec19e898859628c2eaea59cc6b4d8854f5038ee599a78de869851c2103cdd` |
+
+- Source: [Chao-Yun/ArbDR](https://huggingface.co/Chao-Yun/ArbDR) at commit `7dea00e09849d6c7e91c9e525c9e79b8319d7fdc`, `onnx/`, renamed. Paper: Wang et al., "Cascaded Robust Rectification for Arbitrary Document Images", IEEE TMM 2026; code at [chaoyunwang/ArbDR](https://github.com/chaoyunwang/ArbDR).
+- License: Apache-2.0
 
 ## Text Line Orientation Classification
 
